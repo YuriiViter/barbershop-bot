@@ -43,12 +43,12 @@ function getNextDays(count: number): string[] {
 }
 
 function parseDateLabel(label: string): string {
-  const clean = label.replace(/,/g, "").trim();
-  const parts = clean.split(/\s+/);
-  const day = parts[1];
-  const month = parts[2];
-  const year = new Date().getFullYear();
-  return `${day}.${month}.${year}`;
+  const match = label.match(/(\d{2})\.(\d{2})/);
+  if (match) {
+    const year = new Date().getFullYear();
+    return `${match[1]}.${match[2]}.${year}`;
+  }
+  return label;
 }
 
 export function createBot(): Telegraf<BotContext> {
