@@ -1,15 +1,18 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Barbershop booking API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: barbers
+    description: Barber management
+  - name: bookings
+    description: Booking management
 paths:
   /healthz:
     get:
@@ -24,6 +27,112 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /barbers:
+    get:
+      operationId: listBarbers
+      tags: [barbers]
+      summary: List all barbers
+      responses:
+        "200":
+          description: List of barbers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Barber"
+    post:
+      operationId: createBarber
+      tags: [barbers]
+      summary: Create a barber
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBarberInput"
+      responses:
+        "201":
+          description: Created barber
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Barber"
+  /barbers/{id}:
+    patch:
+      operationId: updateBarber
+      tags: [barbers]
+      summary: Update a barber
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBarberInput"
+      responses:
+        "200":
+          description: Updated barber
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Barber"
+    delete:
+      operationId: deleteBarber
+      tags: [barbers]
+      summary: Deactivate a barber
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deactivated
+  /bookings:
+    get:
+      operationId: listBookings
+      tags: [bookings]
+      summary: List all bookings
+      responses:
+        "200":
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Booking"
+  /bookings/{id}/status:
+    patch:
+      operationId: updateBookingStatus
+      tags: [bookings]
+      summary: Update booking status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBookingStatusInput"
+      responses:
+        "200":
+          description: Updated booking
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +142,63 @@ components:
           type: string
       required:
         - status
-
+    Barber:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        active:
+          type: boolean
+      required: [id, name, active]
+    CreateBarberInput:
+      type: object
+      properties:
+        name:
+          type: string
+        active:
+          type: boolean
+      required: [name]
+    UpdateBarberInput:
+      type: object
+      properties:
+        name:
+          type: string
+        active:
+          type: boolean
+    Booking:
+      type: object
+      properties:
+        id:
+          type: integer
+        telegramUserId:
+          type: string
+        telegramUsername:
+          type: string
+          nullable: true
+        firstName:
+          type: string
+        service:
+          type: string
+        barberId:
+          type: integer
+        barberName:
+          type: string
+          nullable: true
+        appointmentDate:
+          type: string
+        appointmentTime:
+          type: string
+        status:
+          type: string
+        createdAt:
+          type: string
+      required: [id, telegramUserId, firstName, service, barberId, appointmentDate, appointmentTime, status, createdAt]
+    UpdateBookingStatusInput:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, confirmed, cancelled]
+      required: [status]

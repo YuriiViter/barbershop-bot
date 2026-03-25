@@ -1,0 +1,20 @@
+packages:
+  "framer-motion": "For sleek page transitions and micro-interactions"
+  "recharts": "For dashboard booking statistics visualization"
+  "date-fns": "For parsing and formatting appointment dates"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For merging tailwind classes safely"
+  "lucide-react": "Icons"
+
+images:
+  - path: "artifacts/admin/public/images/barber-bg.png"
+    description: "Dark, moody, premium barbershop background texture with subtle gold lighting, abstract and out of focus, high quality, cinematic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/admin/public/images/logo-mark.png"
+    description: "Minimalist luxury barbershop logo mark, geometric, metallic gold on pure black background, elegant"
+    aspect_ratio: "1:1"
+
+notes:
+  - App is a dedicated admin panel for a Telegram bot
+  - Runs entirely in dark mode by default for a premium feel
+  - Uses direct fetch to /api endpoints as requested
