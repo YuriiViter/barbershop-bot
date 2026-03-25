@@ -1,6 +1,7 @@
 import app from "./app";
 import { logger } from "./lib/logger";
 import { createBot } from "./bot";
+import { startReminderJob } from "./bot/reminders";
 import { db } from "@workspace/db";
 import { barbersTable } from "@workspace/db/schema";
 
@@ -44,6 +45,8 @@ app.listen(port, async (err) => {
   bot.launch()
     .then(() => logger.info("Telegram bot started"))
     .catch((e) => logger.error({ err: e }, "Failed to start bot"));
+
+  startReminderJob(bot);
 
   process.once("SIGINT", () => bot.stop("SIGINT"));
   process.once("SIGTERM", () => bot.stop("SIGTERM"));
